@@ -5,7 +5,11 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "ovos-ww-plugin-wakewordlab"
 dynamic = ["version"]
-description = "OVOS wake word plugin using wakewordlab"
+description = "OVOS wake word plugin using wakewordlab. The wakewordlab dependency is licensed for non-commercial use only."
+# Stays a plain SPDX string: this package's own code is Apache-2.0, and a
+# scanner parses this field. The warning about wakewordlab's non-commercial
+# terms belongs in the description above, the README and the licence check's
+# exclude_packages comment, not in an identifier other tools read.
 license = {text = "Apache-2.0"}
 classifiers = [
     "Programming Language :: Python :: 3",
@@ -14,7 +18,12 @@ classifiers = [
 ]
 authors = [{name = "JarbasAI", email = "jarbasai@mailfence.com"}]
 readme = "README.md"
-requires-python = ">=3.9"
+# wakewordlab publishes wheels for cp39 to cp312 only, and its 0.1.1 sdist
+# cannot build ("wakewordlab/_loader/loader.pyx doesn't match any files"),
+# so this plugin cannot be installed on 3.13 or newer at all. The bound is
+# a fact about the dependency, not a preference; widen it when wakewordlab
+# ships wheels or a buildable sdist.
+requires-python = ">=3.9,<3.13"
 dependencies = [
     "wakewordlab",
     "numpy",
