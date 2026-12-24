@@ -59,7 +59,7 @@ It does not read them from `mycroft.conf` when you build it in Python.
 
 | Method | Effect |
 |---|---|
-| `update(chunk)` | Adds raw audio bytes to the window and scores it |
+| `update(chunk)` | Adds raw audio bytes to the window. Scores the window when 100 ms or more of audio arrived after the last score |
 | `found_wake_word()` | Returns `True` one time after a detection |
 | `reset()` | Clears the window and the detection flag |
 | `stop()` | Calls `reset()` |

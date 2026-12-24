@@ -20,7 +20,7 @@ The entry point is `ovos-ww-plugin-wakewordlab` in the `opm.wake_word` group.
 
 ## Commands
 
-`.github/workflows/build_tests.yml` installs the `test` extra and runs `tests/` on Python 3.10, 3.11 and 3.12.
+`.github/workflows/build_tests.yml` installs the `test` extra and runs `tests/` on each Python version of its `python_versions` input.
 `.github/workflows/coverage.yml` runs `tests/` with coverage on Python 3.11.
 
 ```bash
@@ -38,5 +38,5 @@ The tests skip when `wakewordlab` does not import.
 - `wakewordlab` is licensed for non-commercial use only. Keep that warning in `README.md` and in the `description` of `pyproject.toml`.
 - `.github/workflows/license_check.yml` excludes `wakewordlab` with an anchored pattern, on Python 3.12. Do not make the pattern wider.
 - `requires-python` stays below 3.13, because `wakewordlab` has no wheel for 3.13 and its source package does not build.
-- `test_path` is `tests` in both test workflows. The shared workflow default is `test/`.
+- `test_path` is `tests` in both test workflows. Keep it: without it, the shared coverage workflow looks for `test/`, and the shared build workflow runs no tests.
 - `HotWordEngine.__init__` takes `key_phrase` and `config` only. The plugin stores `lang` itself, and a test requires it.

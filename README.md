@@ -37,7 +37,7 @@ Run the install in the environment that runs OpenVoiceOS.
 
 Check your machine first:
 
-- `wakewordlab` 0.1.1 has wheels for x86_64 Linux with glibc, macOS and 64-bit Windows.
+- `wakewordlab` 0.1.1 has wheels for x86_64 Linux with glibc, macOS and x86_64 Windows.
 - Its source package does not build. The install thus fails on ARM Linux, for example on a Raspberry Pi.
 - `pyproject.toml` requires a Python version below 3.13, because `wakewordlab` has no wheel for 3.13 or later.
 

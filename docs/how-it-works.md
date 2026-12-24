@@ -50,9 +50,11 @@ flowchart TD
 The plugin calls `WakewordDetector.score()`, and that method does not apply the VAD model.
 The `vad` and `vad_threshold` keys thus do not reduce the CPU load or the false detections.
 The model thus also scores silence that reaches the plugin.
-To keep silence away from the wake word engine, set `listener.vad_pre_wake_enabled` to `true`.
-`ovos-dinkum-listener` then sends audio to the engine when its own VAD detects speech.
-The default `mycroft.conf` of `ovos-config` has this value.
+To reduce the silence that reaches the wake word engine, set `listener.vad_pre_wake_enabled` to `true`.
+`ovos-dinkum-listener` then waits until its own VAD detects speech before it sends audio to the engine.
+It waits for speech again when the engine finds no wake word in 5 seconds.
+`ovos-config` 2.1.1, a stable release, does not set this key, and `ovos-dinkum-listener` then uses `false`.
+Set the key in your own `mycroft.conf`.
 
 **There is no cooldown.**
 The window keeps its audio after a detection.
